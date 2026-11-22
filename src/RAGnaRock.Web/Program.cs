@@ -1,4 +1,6 @@
+using System.Globalization;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Localization;
 using RAGnaRock.Application;
 using RAGnaRock.Domain.Entities;
 using RAGnaRock.Infrastructure;
@@ -33,6 +35,15 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+// Fiyat alanında "12.50" gibi değerler Türkçe Windows'ta 1250 olarak okunmasın diye invariant kültür kullanıyoruz.
+var invariantCulture = CultureInfo.InvariantCulture;
+app.UseRequestLocalization(new RequestLocalizationOptions
+{
+    DefaultRequestCulture = new RequestCulture(invariantCulture),
+    SupportedCultures = [invariantCulture],
+    SupportedUICultures = [invariantCulture]
+});
+
 app.UseHttpsRedirection();
 app.UseRouting();
 app.UseAuthentication();
@@ -40,10 +51,16 @@ app.UseAuthorization();
 app.MapStaticAssets();
 
 app.MapControllerRoute(
+        name: "admin",
+        pattern: "{area:exists}/{controller=Dashboard}/{action=Index}/{id?}")
+    .WithStaticAssets();
+
+app.MapControllerRoute(
         name: "default",
         pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
 await IdentitySeeder.SeedAsync(app.Services);
+await CatalogSeeder.SeedAsync(app.Services);
 
 app.Run();

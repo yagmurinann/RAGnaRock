@@ -1,0 +1,24 @@
+@model CategoryDto
+@{
+    ViewData["Title"] = "Kategoriyi sil";
+}
+
+<h1 class="h3 mb-3">Kategoriyi sil</h1>
+
+<div class="card admin-form">
+    <div class="card-body">
+        <p class="mb-2"><strong>@Model.Name</strong> kategorisini silmek istediğinize emin misiniz?</p>
+
+        @if (Model.ProductCount > 0)
+        {
+            <div class="alert alert-warning">
+                Bu kategoride @Model.ProductCount ürün var. Ürünü olan kategori silinemez.
+            </div>
+        }
+
+        <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+            <button type="submit" class="btn btn-danger" disabled="@(Model.ProductCount > 0)">Sil</button>
+            <a class="btn btn-link" asp-action="Index">Vazgeç</a>
+        </form>
+    </div>
+</div>

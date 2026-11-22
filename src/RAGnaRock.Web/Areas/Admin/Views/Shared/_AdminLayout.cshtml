@@ -1,0 +1,41 @@
+@{
+    Layout = "_Layout";
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    string NavClass(string controller) => currentController == controller ? "nav-link active" : "nav-link";
+}
+
+<div class="row">
+    <aside class="col-md-3 col-lg-2 mb-3">
+        <div class="admin-sidebar">
+            <h6 class="text-uppercase text-muted small mb-3">Admin paneli</h6>
+            <nav class="nav nav-pills flex-column gap-1">
+                <a class="@NavClass("Dashboard")" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Özet</a>
+                <a class="@NavClass("Categories")" asp-area="Admin" asp-controller="Categories" asp-action="Index">Kategoriler</a>
+                <a class="@NavClass("Products")" asp-area="Admin" asp-controller="Products" asp-action="Index">Ürünler</a>
+            </nav>
+        </div>
+    </aside>
+
+    <section class="col-md-9 col-lg-10">
+        @if (TempData["Success"] is string success)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                @success
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+            </div>
+        }
+        @if (TempData["Error"] is string error)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                @error
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+            </div>
+        }
+
+        @RenderBody()
+    </section>
+</div>
+
+@section Scripts {
+    @await RenderSectionAsync("Scripts", required: false)
+}

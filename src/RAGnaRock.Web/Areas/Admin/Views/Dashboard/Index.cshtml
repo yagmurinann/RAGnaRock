@@ -1,0 +1,84 @@
+@model DashboardStatsDto
+@{
+    ViewData["Title"] = "Admin paneli";
+}
+
+<h1 class="h3 mb-4">Özet</h1>
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <a class="card stat-card h-100 text-decoration-none" asp-controller="Categories" asp-action="Index">
+            <div class="card-body">
+                <div class="text-muted small">Kategori</div>
+                <div class="display-6 fw-semibold">@Model.CategoryCount</div>
+            </div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <a class="card stat-card h-100 text-decoration-none" asp-controller="Products" asp-action="Index">
+            <div class="card-body">
+                <div class="text-muted small">Ürün</div>
+                <div class="display-6 fw-semibold">@Model.ProductCount</div>
+            </div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card stat-card h-100">
+            <div class="card-body">
+                <div class="text-muted small">Az stoklu (≤ @DashboardStatsDto.LowStockLimit)</div>
+                <div class="display-6 fw-semibold text-warning">@Model.LowStockCount</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card stat-card h-100">
+            <div class="card-body">
+                <div class="text-muted small">Stokta yok</div>
+                <div class="display-6 fw-semibold text-danger">@Model.OutOfStockCount</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex gap-2 mb-4">
+    <a class="btn btn-primary" asp-controller="Products" asp-action="Create">+ Yeni ürün</a>
+    <a class="btn btn-outline-primary" asp-controller="Categories" asp-action="Create">+ Yeni kategori</a>
+</div>
+
+<div class="card">
+    <div class="card-header">Stoğu azalan ürünler</div>
+    @if (Model.LowStockProducts.Count == 0)
+    {
+        <div class="card-body text-muted">Stoğu azalan ürün yok.</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Ürün</th>
+                        <th>Kategori</th>
+                        <th class="text-end">Stok</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var product in Model.LowStockProducts)
+                    {
+                        <tr>
+                            <td>@product.Name</td>
+                            <td>@product.CategoryName</td>
+                            <td class="text-end">
+                                <span class="badge @(product.Stock == 0 ? "text-bg-danger" : "text-bg-warning")">@product.Stock</span>
+                            </td>
+                            <td class="text-end">
+                                <a class="btn btn-sm btn-outline-secondary" asp-controller="Products" asp-action="Edit" asp-route-id="@product.Id">Düzenle</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
