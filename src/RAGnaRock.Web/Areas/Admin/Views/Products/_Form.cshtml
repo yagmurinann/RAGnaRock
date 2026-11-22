@@ -1,0 +1,45 @@
+@model ProductFormViewModel
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<input type="hidden" asp-for="Id" />
+
+@if (Model.Categories.Count == 0)
+{
+    <div class="alert alert-warning">
+        Ürün eklemek için önce bir kategori oluşturun.
+        <a asp-controller="Categories" asp-action="Create">Kategori ekle</a>
+    </div>
+}
+
+<div class="mb-3">
+    <label asp-for="Name" class="form-label"></label>
+    <input asp-for="Name" class="form-control" autofocus />
+    <span asp-validation-for="Name" class="text-danger small"></span>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-3">
+        <label asp-for="CategoryId" class="form-label"></label>
+        <select asp-for="CategoryId" asp-items="Model.Categories" class="form-select">
+            <option value="0">Kategori seçin</option>
+        </select>
+        <span asp-validation-for="CategoryId" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4 mb-3">
+        <label asp-for="Price" class="form-label"></label>
+        <input asp-for="Price" type="number" step="0.01" min="0" class="form-control" />
+        <span asp-validation-for="Price" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4 mb-3">
+        <label asp-for="Stock" class="form-label"></label>
+        <input asp-for="Stock" type="number" min="0" class="form-control" />
+        <span asp-validation-for="Stock" class="text-danger small"></span>
+    </div>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Description" class="form-label"></label>
+    <textarea asp-for="Description" rows="5" class="form-control"></textarea>
+    <div class="form-text">Açıklama ileride akıllı aramada (RAG) kullanılacak, ürünü detaylı anlatın.</div>
+    <span asp-validation-for="Description" class="text-danger small"></span>
+</div>
