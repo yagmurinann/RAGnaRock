@@ -1,27 +1,50 @@
 @model RegisterViewModel
 @{
-    ViewData["Title"] = "Kayıt Ol";
+    ViewData["Title"] = "Kayıt ol";
 }
 
-<h1>Kayıt Ol</h1>
+<div class="auth-shell">
+    <aside class="auth-aside">
+        <h2>Ürünü adıyla değil, ihtiyacınla bul.</h2>
+        <blockquote>
+            Hesap oluşturunca sepetini kaydedebilir, siparişlerini takip edebilirsin.
+        </blockquote>
+    </aside>
 
-<form asp-action="Register" method="post">
-    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-    <div class="mb-3">
-        <label asp-for="FullName" class="form-label">Ad Soyad</label>
-        <input asp-for="FullName" class="form-control" />
+    <div class="auth-form">
+        <h1>Kayıt ol</h1>
+        <p class="text-secondary mb-4">Zaten hesabın var mı? <a asp-action="Login">Giriş yap</a></p>
+
+        <form asp-action="Register" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small" role="alert"></div>
+
+            <div class="mb-3">
+                <label asp-for="FullName" class="form-label"></label>
+                <input asp-for="FullName" class="form-control" autocomplete="name" autofocus />
+                <span asp-validation-for="FullName" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" autocomplete="email" />
+                <span asp-validation-for="Email" class="text-danger small"></span>
+            </div>
+            <div class="row">
+                <div class="col-sm-6 mb-4">
+                    <label asp-for="Password" class="form-label"></label>
+                    <input asp-for="Password" type="password" class="form-control" autocomplete="new-password" />
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+                <div class="col-sm-6 mb-4">
+                    <label asp-for="ConfirmPassword" class="form-label"></label>
+                    <input asp-for="ConfirmPassword" type="password" class="form-control" autocomplete="new-password" />
+                    <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Hesap oluştur</button>
+        </form>
     </div>
-    <div class="mb-3">
-        <label asp-for="Email" class="form-label">E-posta</label>
-        <input asp-for="Email" class="form-control" />
-    </div>
-    <div class="mb-3">
-        <label asp-for="Password" class="form-label">Şifre</label>
-        <input asp-for="Password" type="password" class="form-control" />
-    </div>
-    <div class="mb-3">
-        <label asp-for="ConfirmPassword" class="form-label">Şifre tekrar</label>
-        <input asp-for="ConfirmPassword" type="password" class="form-control" />
-    </div>
-    <button type="submit" class="btn btn-primary">Kayıt ol</button>
-</form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

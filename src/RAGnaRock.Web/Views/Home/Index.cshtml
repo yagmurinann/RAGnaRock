@@ -1,8 +1,122 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model HomeViewModel
+@using RAGnaRock.Web.Extensions
+@{
+    ViewData["Title"] = "Ana sayfa";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="hero">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                <h1 class="mb-3">Aradığını anlat, gerisini biz bulalım.</h1>
+                <p class="hero-lead mb-4">
+                    RAGnaRock ürünleri anahtar kelimeyle değil anlamla arar.
+                    Ne istediğini cümleyle yazman yeterli; açıklaması ihtiyacına en çok uyan ürünler listelenir.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a class="btn btn-lg btn-primary" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Admin paneline git</a>
+                    }
+                    else if (User.Identity?.IsAuthenticated != true)
+                    {
+                        <a class="btn btn-lg btn-primary" asp-controller="Account" asp-action="Register">Hesap oluştur</a>
+                        <a class="btn btn-lg btn-outline-light" asp-controller="Account" asp-action="Login">Giriş yap</a>
+                    }
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="query-demo" aria-label="Akıllı arama örneği">
+                    <div class="query-box">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7" />
+                            <path d="m20 20-3.5-3.5" />
+                        </svg>
+                        <span class="query-text" id="queryText" data-query="@HomeViewModel.DemoQuery">@HomeViewModel.DemoQuery</span>
+                    </div>
+
+                    <p class="query-hint">Bu sorguya en uygun ürün</p>
+
+                    @if (Model.DemoProduct != null)
+                    {
+                        <div class="query-result" id="queryResult">
+                            <div>
+                                <h3>@Model.DemoProduct.Name</h3>
+                                <p>@Model.DemoProduct.Description</p>
+                            </div>
+                            <div class="price">@Model.DemoProduct.Price.ToTl()</div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="query-result is-visible" id="queryResult">
+                            <p>Katalogda henüz ürün yok. Admin panelinden ürün ekleyince burada örnek sonuç görünecek.</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5">
+    <h2 class="h3 mb-4">Akıllı arama nasıl çalışır?</h2>
+    <ol class="steps row g-4">
+        <li class="col-md-4">
+            <h3>İhtiyacını yaz</h3>
+            <p>Ürün adını bilmen gerekmez. "Kamp için uzun giden şarj cihazı" gibi bir cümle yeterli.</p>
+        </li>
+        <li class="col-md-4">
+            <h3>Anlamı çıkarılır</h3>
+            <p>Sorgu ve ürün açıklamaları vektörlere çevrilir, böylece kelimeler değil anlamlar karşılaştırılır.</p>
+        </li>
+        <li class="col-md-4">
+            <h3>En yakın ürünler gelir</h3>
+            <p>Anlamca en yakın ürünler bulunur, dil modeli de neden uygun olduklarını açıklar.</p>
+        </li>
+    </ol>
+</section>
+
+@if (Model.Categories.Count > 0)
+{
+    <section class="container pb-4">
+        <h2 class="h3 mb-1">Katalogda neler var?</h2>
+        <p class="text-secondary mb-3">@Model.Categories.Count kategoride @Model.ProductCount ürün</p>
+        <ul class="category-list">
+            @foreach (var category in Model.Categories)
+            {
+                <li>@category.Name<span>@category.ProductCount</span></li>
+            }
+        </ul>
+    </section>
+}
+
+@section Scripts {
+    <script>
+        (function () {
+            const text = document.getElementById("queryText");
+            const result = document.getElementById("queryResult");
+            if (!text || !result) return;
+
+            const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            const query = text.dataset.query;
+
+            if (reduceMotion) {
+                result.classList.add("is-visible");
+                return;
+            }
+
+            // Sorgu yazılıyormuş gibi gösterilir, bitince sonuç belirir.
+            text.textContent = "";
+            let i = 0;
+            const timer = setInterval(function () {
+                text.textContent = query.slice(0, ++i);
+                if (i >= query.length) {
+                    clearInterval(timer);
+                    setTimeout(function () { result.classList.add("is-visible"); }, 350);
+                }
+            }, 45);
+        })();
+    </script>
+}

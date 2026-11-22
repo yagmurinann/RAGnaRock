@@ -4,10 +4,12 @@ namespace RAGnaRock.Web.Models;
 
 public class LoginViewModel
 {
-    [Required]
-    [EmailAddress]
+    [Display(Name = "E-posta")]
+    [Required(ErrorMessage = "{0} zorunludur.")]
+    [EmailAddress(ErrorMessage = "Geçerli bir e-posta adresi girin.")]
     public string Email { get; set; } = string.Empty;
 
-    [Required]
+    [Display(Name = "Şifre")]
+    [Required(ErrorMessage = "{0} zorunludur.")]
     public string Password { get; set; } = string.Empty;
 }

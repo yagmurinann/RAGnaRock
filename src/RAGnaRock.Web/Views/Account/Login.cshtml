@@ -1,19 +1,38 @@
 @model LoginViewModel
 @{
-    ViewData["Title"] = "Giriş";
+    ViewData["Title"] = "Giriş yap";
 }
 
-<h1>Giriş</h1>
+<div class="auth-shell">
+    <aside class="auth-aside">
+        <h2>Tekrar hoş geldin.</h2>
+        <blockquote>
+            "Kışlık, sıcak tutan, su geçirmez siyah bot" yaz, gerisini RAGnaRock bulsun.
+        </blockquote>
+    </aside>
 
-<form asp-action="Login" method="post">
-    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-    <div class="mb-3">
-        <label asp-for="Email" class="form-label">E-posta</label>
-        <input asp-for="Email" class="form-control" />
+    <div class="auth-form">
+        <h1>Giriş yap</h1>
+        <p class="text-secondary mb-4">Hesabın yok mu? <a asp-action="Register">Kayıt ol</a></p>
+
+        <form asp-action="Login" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small" role="alert"></div>
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" autocomplete="email" autofocus />
+                <span asp-validation-for="Email" class="text-danger small"></span>
+            </div>
+            <div class="mb-4">
+                <label asp-for="Password" class="form-label"></label>
+                <input asp-for="Password" type="password" class="form-control" autocomplete="current-password" />
+                <span asp-validation-for="Password" class="text-danger small"></span>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Giriş yap</button>
+        </form>
     </div>
-    <div class="mb-3">
-        <label asp-for="Password" class="form-label">Şifre</label>
-        <input asp-for="Password" type="password" class="form-control" />
-    </div>
-    <button type="submit" class="btn btn-primary">Giriş yap</button>
-</form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

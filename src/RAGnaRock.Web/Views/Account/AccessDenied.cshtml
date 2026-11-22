@@ -1,6 +1,9 @@
 @{
-    ViewData["Title"] = "Yetkisiz";
+    ViewData["Title"] = "Erişim yok";
 }
 
-<h1>Bu sayfaya girme yetkin yok.</h1>
-<p>Admin sayfasını sadece Admin rolü açabilir.</p>
+<div class="text-center py-5">
+    <h1 class="h2 mb-3">Bu sayfayı açma yetkin yok.</h1>
+    <p class="text-secondary mb-4">Admin paneli yalnızca Admin hesaplarına açık. Farklı bir hesapla giriş yapmayı deneyebilirsin.</p>
+    <a class="btn btn-primary" asp-area="" asp-controller="Home" asp-action="Index">Ana sayfaya dön</a>
+</div>
