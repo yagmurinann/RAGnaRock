@@ -1,0 +1,30 @@
+@model RAGnaRock.Application.Products.ProductDto
+@using RAGnaRock.Web.Extensions
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<partial name="_Alerts" />
+
+<p class="text-secondary mb-1">@Model.CategoryName</p>
+<h1 class="h3">@Model.Name</h1>
+<p>@Model.Description</p>
+<p class="fs-4 fw-semibold">@Model.Price.ToTl()</p>
+<p class="text-secondary">Stok: @Model.Stock</p>
+
+@if (Model.Stock > 0)
+{
+    <form asp-controller="Cart" asp-action="Add" method="post" class="d-flex gap-2">
+        <input type="hidden" name="productId" value="@Model.Id" />
+        <input class="form-control" style="max-width: 5rem;" type="number" name="quantity" value="1" min="1" max="@Model.Stock" />
+        <button class="btn btn-primary" type="submit">Sepete ekle</button>
+    </form>
+}
+else
+{
+    <p>Bu ürün şu an stokta yok.</p>
+}
+
+<p class="mt-4">
+    <a asp-action="Index">Ürün listesine dön</a>
+</p>

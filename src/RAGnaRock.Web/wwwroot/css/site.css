@@ -337,6 +337,11 @@ a:focus-visible,
   font-weight: 500;
 }
 
+.category-list a {
+  color: inherit;
+  text-decoration: none;
+}
+
 .category-list span {
   color: var(--rr-muted);
   font-weight: 400;

@@ -1,0 +1,35 @@
+@model RAGnaRock.Application.Orders.OrderDto
+@using RAGnaRock.Web.Extensions
+@{
+    ViewData["Title"] = "Sipariş #" + Model.Id;
+}
+
+<partial name="_Alerts" />
+
+<h1 class="h3">Sipariş #@Model.Id</h1>
+<p>@Model.OrderDate.ToLocalTime().ToString("dd.MM.yyyy HH:mm") · @Model.StatusText</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Ürün</th>
+            <th>Fiyat</th>
+            <th>Adet</th>
+            <th>Tutar</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Items)
+        {
+            <tr>
+                <td>@item.ProductName</td>
+                <td>@item.Price.ToTl()</td>
+                <td>@item.Quantity</td>
+                <td>@item.LineTotal.ToTl()</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<p class="fs-5 fw-semibold">Toplam: @Model.TotalAmount.ToTl()</p>
+<a asp-action="Index">Siparişlerime dön</a>

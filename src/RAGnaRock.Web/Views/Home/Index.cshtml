@@ -14,14 +14,14 @@
                     Ne istediğini cümleyle yazman yeterli; açıklaması ihtiyacına en çok uyan ürünler listelenir.
                 </p>
                 <div class="d-flex flex-wrap gap-2">
+                    <a class="btn btn-lg btn-primary" asp-controller="Products" asp-action="Index">Ürünlere bak</a>
                     @if (User.IsInRole("Admin"))
                     {
-                        <a class="btn btn-lg btn-primary" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Admin paneline git</a>
+                        <a class="btn btn-lg btn-outline-light" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Admin paneline git</a>
                     }
                     else if (User.Identity?.IsAuthenticated != true)
                     {
-                        <a class="btn btn-lg btn-primary" asp-controller="Account" asp-action="Register">Hesap oluştur</a>
-                        <a class="btn btn-lg btn-outline-light" asp-controller="Account" asp-action="Login">Giriş yap</a>
+                        <a class="btn btn-lg btn-outline-light" asp-controller="Account" asp-action="Register">Hesap oluştur</a>
                     }
                 </div>
             </div>
@@ -86,7 +86,7 @@
         <ul class="category-list">
             @foreach (var category in Model.Categories)
             {
-                <li>@category.Name<span>@category.ProductCount</span></li>
+                <li><a asp-controller="Products" asp-action="Index" asp-route-categoryId="@category.Id">@category.Name<span>@category.ProductCount</span></a></li>
             }
         </ul>
     </section>
