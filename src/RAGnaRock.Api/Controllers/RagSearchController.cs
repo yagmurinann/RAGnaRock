@@ -1,4 +1,6 @@
+using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using RAGnaRock.Application.Search;
 
 namespace RAGnaRock.Api.Controllers;
 
@@ -6,9 +8,22 @@ namespace RAGnaRock.Api.Controllers;
 [Route("api/[controller]")]
 public class RagSearchController : ControllerBase
 {
-    [HttpGet]
-    public string Get()
+    private readonly IMediator _mediator;
+
+    public RagSearchController(IMediator mediator)
     {
-        return "RAGSearchAPI";
+        _mediator = mediator;
+    }
+
+    // GET /api/ragsearch?q=kışlık sıcak tutan bot&top=5
+    [HttpGet]
+    public async Task<ActionResult<SemanticSearchResult>> Get([FromQuery] string? q, [FromQuery] int top = 5)
+    {
+        if (string.IsNullOrWhiteSpace(q))
+        {
+            return BadRequest("q parametresi zorunludur.");
+        }
+
+        return await _mediator.Send(new SemanticSearchQuery(q.Trim(), Math.Clamp(top, 1, 10)));
     }
 }
