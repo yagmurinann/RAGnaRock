@@ -1,5 +1,4 @@
 ﻿@model HomeViewModel
-@using RAGnaRock.Web.Extensions
 @{
     ViewData["Title"] = "Ana sayfa";
 }
@@ -27,34 +26,23 @@
             </div>
 
             <div class="col-lg-6">
-                <div class="query-demo" aria-label="Akıllı arama örneği">
+                <form class="query-demo" asp-controller="Search" asp-action="Index" method="get" role="search">
+                    <label for="heroQuery" class="query-hint mt-0">Ne arıyorsun? Cümleyle yaz.</label>
                     <div class="query-box">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                             <circle cx="11" cy="11" r="7" />
                             <path d="m20 20-3.5-3.5" />
                         </svg>
-                        <span class="query-text" id="queryText" data-query="@HomeViewModel.DemoQuery">@HomeViewModel.DemoQuery</span>
+                        <input id="heroQuery" name="q" type="search" class="query-input" placeholder="@ExampleQueries.All[0]" autocomplete="off" required />
+                        <button type="submit" class="btn btn-primary">Ara</button>
                     </div>
-
-                    <p class="query-hint">Bu sorguya en uygun ürün</p>
-
-                    @if (Model.DemoProduct != null)
-                    {
-                        <div class="query-result" id="queryResult">
-                            <div>
-                                <h3>@Model.DemoProduct.Name</h3>
-                                <p>@Model.DemoProduct.Description</p>
-                            </div>
-                            <div class="price">@Model.DemoProduct.Price.ToTl()</div>
-                        </div>
-                    }
-                    else
-                    {
-                        <div class="query-result is-visible" id="queryResult">
-                            <p>Katalogda henüz ürün yok. Admin panelinden ürün ekleyince burada örnek sonuç görünecek.</p>
-                        </div>
-                    }
-                </div>
+                    <div class="query-examples">
+                        @foreach (var example in ExampleQueries.All.Skip(1))
+                        {
+                            <a class="query-chip" asp-controller="Search" asp-action="Index" asp-route-q="@example">@example</a>
+                        }
+                    </div>
+                </form>
             </div>
         </div>
     </div>
@@ -73,7 +61,7 @@
         </li>
         <li class="col-md-4">
             <h3>En yakın ürünler gelir</h3>
-            <p>Anlamca en yakın ürünler bulunur, dil modeli de neden uygun olduklarını açıklar.</p>
+            <p>Anlamca en yakın ürünler bulunur, Gemini de neden uygun olduklarını açıklar.</p>
         </li>
     </ol>
 </section>
@@ -90,33 +78,4 @@
             }
         </ul>
     </section>
-}
-
-@section Scripts {
-    <script>
-        (function () {
-            const text = document.getElementById("queryText");
-            const result = document.getElementById("queryResult");
-            if (!text || !result) return;
-
-            const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-            const query = text.dataset.query;
-
-            if (reduceMotion) {
-                result.classList.add("is-visible");
-                return;
-            }
-
-            // Sorgu yazılıyormuş gibi gösterilir, bitince sonuç belirir.
-            text.textContent = "";
-            let i = 0;
-            const timer = setInterval(function () {
-                text.textContent = query.slice(0, ++i);
-                if (i >= query.length) {
-                    clearInterval(timer);
-                    setTimeout(function () { result.classList.add("is-visible"); }, 350);
-                }
-            }, 45);
-        })();
-    </script>
 }

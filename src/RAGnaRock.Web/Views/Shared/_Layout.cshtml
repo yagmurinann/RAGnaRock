@@ -4,6 +4,7 @@
     var area = ViewContext.RouteData.Values["area"]?.ToString();
     var isHome = string.IsNullOrEmpty(area) && controller == "Home";
     var isProducts = string.IsNullOrEmpty(area) && controller == "Products";
+    var isSearch = string.IsNullOrEmpty(area) && controller == "Search";
     var isCart = string.IsNullOrEmpty(area) && controller == "Cart";
     var isOrders = string.IsNullOrEmpty(area) && controller == "Orders";
     var isAdmin = area == "Admin";
@@ -45,6 +46,9 @@
                         </li>
                         <li class="nav-item">
                             <a class="nav-link @(isProducts ? "active" : "")" asp-area="" asp-controller="Products" asp-action="Index">Ürünler</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link @(isSearch ? "active" : "")" asp-area="" asp-controller="Search" asp-action="Index">Akıllı arama</a>
                         </li>
                         @if (SignInManager.IsSignedIn(User))
                         {

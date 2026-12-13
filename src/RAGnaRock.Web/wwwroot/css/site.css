@@ -459,3 +459,166 @@ a.stat-card:hover {
   margin: 0;
   padding-left: 1.1rem;
 }
+
+/* Ana sayfa: gerçek arama kutusu */
+.query-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--rr-ink);
+  font-size: 1.05rem;
+}
+
+.query-box:focus-within {
+  box-shadow: 0 0 0 0.2rem rgba(227, 163, 59, 0.55);
+}
+
+.query-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+
+.query-chip {
+  padding: 0.3rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.query-chip:hover {
+  border-color: var(--rr-ember);
+  color: #fff;
+}
+
+/* Akıllı arama sayfası */
+.search-page {
+  max-width: 860px;
+}
+
+.search-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.search-examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.search-chip {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--rr-line);
+  border-radius: 999px;
+  background-color: #fff;
+  color: var(--rr-ink);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.search-chip:hover {
+  border-color: var(--rr-fjord);
+  color: var(--rr-fjord-dark);
+}
+
+.answer-card {
+  padding: 1.1rem 1.25rem;
+  border-left: 4px solid var(--rr-ember);
+  border-radius: 0.75rem;
+  background-color: var(--rr-ink);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.answer-card .fw-semibold {
+  color: #fff;
+}
+
+.answer-badge {
+  background-color: var(--rr-ember);
+  color: var(--rr-ink);
+}
+
+.hit-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: hit;
+}
+
+.hit {
+  counter-increment: hit;
+  position: relative;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  padding: 1rem 1rem 1rem 3.25rem;
+  margin-bottom: 0.75rem;
+  border: 1px solid var(--rr-line);
+  border-radius: 0.75rem;
+  background-color: #fff;
+}
+
+.hit::before {
+  content: counter(hit);
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background-color: var(--rr-fjord-tint);
+  color: var(--rr-fjord-dark);
+  font-family: var(--rr-font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.hit-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.hit-side {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.similarity {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.similarity-bar {
+  width: 140px;
+  height: 6px;
+  border-radius: 999px;
+  background-color: var(--rr-line);
+  overflow: hidden;
+}
+
+.similarity-bar span {
+  display: block;
+  height: 100%;
+  background-color: var(--rr-fjord);
+}
+
+@media (max-width: 575.98px) {
+  .search-form,
+  .hit {
+    flex-direction: column;
+  }
+
+  .hit-side {
+    text-align: left;
+  }
+}
