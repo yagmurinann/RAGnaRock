@@ -1,9 +1,7 @@
 using AutoMapper;
 using MediatR;
-using Microsoft.EntityFrameworkCore;
 using RAGnaRock.Application.Common.Interfaces;
 using RAGnaRock.Application.Embeddings;
-using RAGnaRock.Domain.Entities;
 
 namespace RAGnaRock.Application.Products.Commands;
 
@@ -19,11 +17,13 @@ public class UpdateProductCommandHandler : IRequestHandler<UpdateProductCommand,
 {
     private readonly IApplicationDbContext _context;
     private readonly IMapper _mapper;
+    private readonly IEmbeddingService _embeddings;
 
-    public UpdateProductCommandHandler(IApplicationDbContext context, IMapper mapper)
+    public UpdateProductCommandHandler(IApplicationDbContext context, IMapper mapper, IEmbeddingService embeddings)
     {
         _context = context;
         _mapper = mapper;
+        _embeddings = embeddings;
     }
 
     public async Task<bool> Handle(UpdateProductCommand request, CancellationToken cancellationToken)
@@ -38,22 +38,8 @@ public class UpdateProductCommandHandler : IRequestHandler<UpdateProductCommand,
         product.Name = product.Name.Trim();
         product.Description = product.Description.Trim();
 
-        var vector = DescriptionEmbedder.Create(product.Description);
-        var embedding = await _context.ProductEmbeddings
-            .FirstOrDefaultAsync(item => item.ProductId == product.Id, cancellationToken);
-
-        if (embedding == null)
-        {
-            _context.ProductEmbeddings.Add(new ProductEmbedding
-            {
-                ProductId = product.Id,
-                Vector = vector
-            });
-        }
-        else
-        {
-            embedding.Vector = vector;
-        }
+        // Ad, kategori veya açıklama değişmiş olabilir: vektörü yeniden üret.
+        await ProductEmbeddingUpdater.RefreshAsync(_context, _embeddings, product, cancellationToken);
 
         await _context.SaveChangesAsync(cancellationToken);
 

@@ -17,11 +17,13 @@ public class CreateProductCommandHandler : IRequestHandler<CreateProductCommand,
 {
     private readonly IApplicationDbContext _context;
     private readonly IMapper _mapper;
+    private readonly IEmbeddingService _embeddings;
 
-    public CreateProductCommandHandler(IApplicationDbContext context, IMapper mapper)
+    public CreateProductCommandHandler(IApplicationDbContext context, IMapper mapper, IEmbeddingService embeddings)
     {
         _context = context;
         _mapper = mapper;
+        _embeddings = embeddings;
     }
 
     public async Task<int> Handle(CreateProductCommand request, CancellationToken cancellationToken)
@@ -29,10 +31,7 @@ public class CreateProductCommandHandler : IRequestHandler<CreateProductCommand,
         var product = _mapper.Map<Product>(request);
         product.Name = product.Name.Trim();
         product.Description = product.Description.Trim();
-        product.Embeddings.Add(new ProductEmbedding
-        {
-            Vector = DescriptionEmbedder.Create(product.Description)
-        });
+        await ProductEmbeddingUpdater.RefreshAsync(_context, _embeddings, product, cancellationToken);
 
         _context.Products.Add(product);
         await _context.SaveChangesAsync(cancellationToken);

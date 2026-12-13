@@ -57,13 +57,19 @@ else
                             <td class="text-end text-nowrap">@product.Price.ToTl()</td>
                             <td class="text-end"><span class="badge @stockClass">@product.Stock</span></td>
                             <td>
-                                @if (string.IsNullOrEmpty(product.EmbeddingVector))
+                                @{
+                                    var vector = product.EmbeddingVector;
+                                    var dimensions = string.IsNullOrEmpty(vector) ? 0 : vector.Count(c => c == ';') + 1;
+                                    var preview = vector.Length > 60 ? vector[..60] + "…" : vector;
+                                    var source = dimensions == RAGnaRock.Application.Embeddings.DescriptionEmbedder.Size ? "Yerel" : "Gemini";
+                                }
+                                @if (dimensions == 0)
                                 {
                                     <span class="text-secondary small">Yok</span>
                                 }
                                 else
                                 {
-                                    <span class="text-muted small text-truncate d-inline-block" style="max-width: 12rem;" title="@product.EmbeddingVector">@product.EmbeddingVector</span>
+                                    <span class="badge text-bg-light" title="@preview">@source · @dimensions boyut</span>
                                 }
                             </td>
                             <td class="text-end text-nowrap">
