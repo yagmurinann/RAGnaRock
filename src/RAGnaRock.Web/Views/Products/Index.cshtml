@@ -6,7 +6,11 @@
 
 <partial name="_Alerts" />
 
-<h1 class="h3 mb-4">Ürünler</h1>
+<h1 class="h3 mb-1">Ürünler</h1>
+<p class="text-secondary mb-4">
+    Ne aradığını cümleyle anlatmak mı istiyorsun?
+    <a asp-controller="Search" asp-action="Index" asp-route-q="@Model.Search">Akıllı aramayı dene</a>
+</p>
 
 <form method="get" class="row g-2 mb-4">
     <div class="col-md-5">
