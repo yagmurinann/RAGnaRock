@@ -62,5 +62,6 @@ app.MapControllerRoute(
 
 await IdentitySeeder.SeedAsync(app.Services);
 await CatalogSeeder.SeedAsync(app.Services);
+await EmbeddingSeeder.SeedAsync(app.Services);
 
 app.Run();
