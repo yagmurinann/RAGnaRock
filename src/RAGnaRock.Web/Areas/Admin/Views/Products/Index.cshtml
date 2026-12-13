@@ -37,6 +37,7 @@ else
                         <th>Kategori</th>
                         <th class="text-end">Fiyat</th>
                         <th class="text-end">Stok</th>
+                        <th>Vektör</th>
                         <th class="text-end">İşlemler</th>
                     </tr>
                 </thead>
@@ -55,6 +56,16 @@ else
                             <td>@product.CategoryName</td>
                             <td class="text-end text-nowrap">@product.Price.ToTl()</td>
                             <td class="text-end"><span class="badge @stockClass">@product.Stock</span></td>
+                            <td>
+                                @if (string.IsNullOrEmpty(product.EmbeddingVector))
+                                {
+                                    <span class="text-secondary small">Yok</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted small text-truncate d-inline-block" style="max-width: 12rem;" title="@product.EmbeddingVector">@product.EmbeddingVector</span>
+                                }
+                            </td>
                             <td class="text-end text-nowrap">
                                 <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@product.Id">Düzenle</a>
                                 <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@product.Id">Sil</a>

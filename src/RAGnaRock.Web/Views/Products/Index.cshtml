@@ -1,0 +1,74 @@
+@model CatalogViewModel
+@using RAGnaRock.Web.Extensions
+@{
+    ViewData["Title"] = "Ürünler";
+}
+
+<partial name="_Alerts" />
+
+<h1 class="h3 mb-4">Ürünler</h1>
+
+<form method="get" class="row g-2 mb-4">
+    <div class="col-md-5">
+        <input class="form-control" type="search" name="search" value="@Model.Search" placeholder="Ürün adı" />
+    </div>
+    <div class="col-md-4">
+        <select class="form-select" name="categoryId">
+            <option value="">Tüm kategoriler</option>
+            @foreach (var category in Model.Categories)
+            {
+                if (Model.CategoryId == category.Id)
+                {
+                    <option value="@category.Id" selected>@category.Name</option>
+                }
+                else
+                {
+                    <option value="@category.Id">@category.Name</option>
+                }
+            }
+        </select>
+    </div>
+    <div class="col-md-3">
+        <button class="btn btn-primary" type="submit">Ara</button>
+    </div>
+</form>
+
+@if (Model.Products.Count == 0)
+{
+    <p>Bu aramaya uygun ürün yok.</p>
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var product in Model.Products)
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="text-secondary small">@product.CategoryName</div>
+                        <h2 class="h5">
+                            <a asp-action="Details" asp-route-id="@product.Id">@product.Name</a>
+                        </h2>
+                        <p>@product.Description</p>
+                        <div class="fw-semibold">@product.Price.ToTl()</div>
+                        <div class="text-secondary small">Stok: @product.Stock</div>
+                    </div>
+                    <div class="card-footer bg-white border-0 pt-0">
+                        @if (product.Stock > 0)
+                        {
+                            <form asp-controller="Cart" asp-action="Add" method="post" class="d-flex gap-2">
+                                <input type="hidden" name="productId" value="@product.Id" />
+                                <input class="form-control" style="max-width: 5rem;" type="number" name="quantity" value="1" min="1" max="@product.Stock" />
+                                <button class="btn btn-primary" type="submit">Sepete ekle</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <span class="text-secondary">Stokta yok</span>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

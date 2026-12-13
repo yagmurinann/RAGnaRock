@@ -1,0 +1,40 @@
+@model List<RAGnaRock.Application.Orders.OrderDto>
+@using RAGnaRock.Web.Extensions
+@{
+    ViewData["Title"] = "Siparişlerim";
+}
+
+<partial name="_Alerts" />
+
+<h1 class="h3 mb-4">Siparişlerim</h1>
+
+@if (Model.Count == 0)
+{
+    <p>Henüz siparişiniz yok.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Tarih</th>
+                <th>Durum</th>
+                <th>Adet</th>
+                <th>Tutar</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in Model)
+            {
+                <tr>
+                    <td><a asp-action="Details" asp-route-id="@order.Id">#@order.Id</a></td>
+                    <td>@order.OrderDate.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>@order.StatusText</td>
+                    <td>@order.ItemCount</td>
+                    <td>@order.TotalAmount.ToTl()</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

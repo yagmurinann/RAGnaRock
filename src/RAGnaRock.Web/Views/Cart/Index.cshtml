@@ -1,0 +1,60 @@
+@model RAGnaRock.Application.Carts.CartDto
+@using RAGnaRock.Web.Extensions
+@{
+    ViewData["Title"] = "Sepet";
+}
+
+<partial name="_Alerts" />
+
+<h1 class="h3 mb-4">Sepet</h1>
+
+@if (Model.Items.Count == 0)
+{
+    <p>Sepetiniz boş.</p>
+    <a asp-controller="Products" asp-action="Index">Ürünlere bak</a>
+}
+else
+{
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Ürün</th>
+                <th>Fiyat</th>
+                <th>Adet</th>
+                <th>Tutar</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Items)
+            {
+                <tr>
+                    <td>
+                        <a asp-controller="Products" asp-action="Details" asp-route-id="@item.ProductId">@item.ProductName</a>
+                    </td>
+                    <td>@item.Price.ToTl()</td>
+                    <td>
+                        <form asp-action="Update" method="post" class="d-flex gap-2">
+                            <input type="hidden" name="cartItemId" value="@item.Id" />
+                            <input class="form-control" style="max-width: 5rem;" type="number" name="quantity" value="@item.Quantity" min="1" max="@item.Stock" />
+                            <button class="btn btn-outline-primary btn-sm" type="submit">Güncelle</button>
+                        </form>
+                    </td>
+                    <td>@item.LineTotal.ToTl()</td>
+                    <td>
+                        <form asp-action="Remove" method="post">
+                            <input type="hidden" name="cartItemId" value="@item.Id" />
+                            <button class="btn btn-outline-danger btn-sm" type="submit">Çıkar</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <p class="fs-5 fw-semibold">Toplam: @Model.Total.ToTl()</p>
+
+    <form asp-controller="Orders" asp-action="Create" method="post">
+        <button class="btn btn-primary" type="submit">Sipariş ver</button>
+    </form>
+}

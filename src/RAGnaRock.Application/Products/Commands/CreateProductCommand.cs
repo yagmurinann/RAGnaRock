@@ -1,6 +1,7 @@
 using AutoMapper;
 using MediatR;
 using RAGnaRock.Application.Common.Interfaces;
+using RAGnaRock.Application.Embeddings;
 using RAGnaRock.Domain.Entities;
 
 namespace RAGnaRock.Application.Products.Commands;
@@ -28,6 +29,10 @@ public class CreateProductCommandHandler : IRequestHandler<CreateProductCommand,
         var product = _mapper.Map<Product>(request);
         product.Name = product.Name.Trim();
         product.Description = product.Description.Trim();
+        product.Embeddings.Add(new ProductEmbedding
+        {
+            Vector = DescriptionEmbedder.Create(product.Description)
+        });
 
         _context.Products.Add(product);
         await _context.SaveChangesAsync(cancellationToken);
