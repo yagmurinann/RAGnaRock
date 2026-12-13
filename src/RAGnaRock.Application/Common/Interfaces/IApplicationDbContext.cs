@@ -7,6 +7,7 @@ public interface IApplicationDbContext
 {
     DbSet<Category> Categories { get; }
     DbSet<Product> Products { get; }
+    DbSet<ProductEmbedding> ProductEmbeddings { get; }
     DbSet<Order> Orders { get; }
     DbSet<OrderItem> OrderItems { get; }
     DbSet<Cart> Carts { get; }
